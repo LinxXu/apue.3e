@@ -8,11 +8,8 @@ extern int	sys_nerr;
 char *
 strerror(int error)
 {
-	static char	mesg[30];
 
-	if (error >= 0 && error <= sys_nerr)
-		return((char *)sys_errlist[error]);
 
-	sprintf(mesg, "Unknown error (%d)", error);
-	return(mesg);
+    /* 使用标准库的 strerror()，更兼容现代 glibc */
+    return strerror(error);
 }
